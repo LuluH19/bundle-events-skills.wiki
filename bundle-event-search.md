@@ -8,6 +8,29 @@
 
 Trouver quelle source a répondu et quelle règle de filtrage, de classement ou de dédoublonnage produit le résultat observé.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-event-search` dans Claude Code ou Cursor, `$bundle-event-search` dans Codex.
+
+**Prérequis**
+
+- `npm run dev` pour appeler `/api/events/search`.
+
+**À fournir dans la demande**
+
+- Le texte recherché ou les villes.
+- L'événement ou le lieu attendu, et ce que vous avez vu à la place.
+
+**Exemples de demandes**
+
+- « Le Zénith apparaît deux fois dans la recherche d'événements. »
+- « Le concert de samedi à l'Olympia ne sort pas quand je tape "Olympia". »
+- « Des idées de sortie à Lille ne montre que des événements parisiens. »
+
+**Ce que vous obtenez** : La source qui a répondu, la règle (filtrage par ville, classement, dédoublonnage, cache vide) qui produit le résultat, et un test si c'est un bug.
+
 ## Comment il fonctionne
 
 1. **Lire** la section événements de docs/api/internal-routes.md, src/app/api/events/search/route.ts, src/services/event-search.ts, src/adapters/events/ et src/utils/algorithms/venue-dedupe.ts.

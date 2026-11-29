@@ -8,6 +8,30 @@
 
 Transformer « pourquoi cette option manque-t-elle ? » en une courte recherche. Le calcul d'itinéraire est le cœur du produit et cache le plus de cas particuliers.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-transport-routing` dans Claude Code ou Cursor, `$bundle-transport-routing` dans Codex.
+
+**Prérequis**
+
+- Optionnel : `npm run dev` pour appeler les routes.
+
+**À fournir dans la demande**
+
+- Le départ et le lieu de l'événement (ville ou adresse).
+- La date et les heures « arriver avant » / « partir après » si vous les avez mises.
+- Le mode qui manque ou la durée qui semble fausse.
+
+**Exemples de demandes**
+
+- « Pourquoi n'y a-t-il pas de train entre Lyon et Grenoble ? »
+- « Le bus Rennes - Saint-Malo affiche une durée bizarre. »
+- « Un vol Paris-Bordeaux est proposé alors qu'il devrait être interdit. »
+
+**Ce que vous obtenez** : L'étape qui produit le résultat : un seuil de distance, l'interdiction des vols courts, un repli qui a tourné, ou la sélection d'option. Avec un test Vitest si c'est un bug.
+
 ## Comment il fonctionne
 
 1. **Lire** docs/features/transport-routing.md, src/utils/algorithms/routing.ts et `computeOptions` dans src/services/travel.ts.

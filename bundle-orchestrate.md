@@ -10,6 +10,32 @@ Mener une fonctionnalité de la demande jusqu'à la PR draft. L'agent principal 
 
 C'est le seul skill qui en appelle d'autres. Installez-le avec [bundle-council](bundle-council), [bundle-review](bundle-review), [bundle-e2e-flow](bundle-e2e-flow) et [bundle-babysit-pr](bundle-babysit-pr).
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : mettez le mot `orchestrate` dans votre message. Ou nommez le skill : `/bundle-orchestrate` dans Claude Code ou Cursor, `$bundle-orchestrate` dans Codex.
+
+**Prérequis**
+
+- Installer aussi bundle-council, bundle-review, bundle-e2e-flow et bundle-babysit-pr, qu'il appelle.
+- `gh` connecté (`gh auth status`) pour ouvrir la PR.
+- Un checkout propre. S'il y a des changements non commités, il vous demande quoi en faire.
+
+**À fournir dans la demande**
+
+- Le numéro de l'issue ou le texte de la demande.
+- Vos critères d'acceptation si vous en avez déjà.
+- Si vous voulez rester en local (pas de push ni de PR).
+
+**Exemples de demandes**
+
+- « Orchestrate l'issue #212 jusqu'à une PR draft. »
+- « Orchestrate : enregistre le nombre de voyageurs dans le voyage. Reste en local, pas de PR. »
+- « Reprends l'orchestration de la branche feat/travellers. » (il relit son journal de run)
+
+**Ce que vous obtenez** : Il vous pose ses questions au début (cadrage, branche), puis travaille seul jusqu'à une PR draft vers `dev` qui contient les preuves par critère, les commandes lancées et les scores du council. S'il bloque, il s'arrête sans PR et dit ce qu'un humain doit faire. Il ne merge jamais et ne passe jamais la PR en « ready » sans votre demande.
+
 ## Comment il fonctionne
 
 Il utilise l'outil de sous-agents du harness : `Agent` dans Claude Code, `Task` dans Cursor, `spawn_agent` dans Codex, `delegate_task` dans T3 Code. Sans outil de sous-agents, l'agent fait chaque étape lui-même et signale qu'aucun agent indépendant n'a relu. Le council et la surveillance de la PR tournent depuis la session principale.

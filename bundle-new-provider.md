@@ -8,6 +8,29 @@
 
 Ajouter un fournisseur en respectant la forme du projet : config, adaptateur, route, cache, chaîne de repli, tests et docs.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-new-provider` dans Claude Code ou Cursor, `$bundle-new-provider` dans Codex.
+
+**Prérequis**
+
+- La clé du fournisseur dans `.env.local`, jamais dans le chat.
+
+**À fournir dans la demande**
+
+- Le nom du fournisseur et le lien de sa doc d'API.
+- Ce qu'il apporte : événements, hôtels, transport ou prix.
+- Où il se place dans la chaîne existante (avant ou après quelle source).
+
+**Exemples de demandes**
+
+- « Ajoute Eventbrite comme source d'événements après OpenAgenda. »
+- « Intègre l'API Blablacar Bus pour les prix des bus. »
+
+**Ce que vous obtenez** : Config, adaptateur, route avec validation et cache, place dans la chaîne de repli, tests (réponse normale, vide, partielle, repli) et docs à jour. Lint, typecheck et tests lancés.
+
 ## Comment il fonctionne
 
 1. **Lire** AGENTS.md, docs/architecture/overview.md et docs/api/external-apis.md.

@@ -8,6 +8,29 @@
 
 Identifier quel maillon de la chaîne hôtelière a répondu et pourquoi l'hôtel choisi est celui-là.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-hotels` dans Claude Code ou Cursor, `$bundle-hotels` dans Codex.
+
+**Prérequis**
+
+- `npm run dev` pour appeler `/api/hotels/search`.
+
+**À fournir dans la demande**
+
+- Le lieu de l'événement, les dates d'arrivée et de départ, la préférence choisie.
+- Si c'est un aller-retour dans la journée.
+
+**Exemples de demandes**
+
+- « Tous les hôtels près de l'Accor Arena affichent "Prix indisponible". »
+- « Aucun hôtel n'apparaît pour le Zénith de Nantes du 3 au 4 mai. »
+- « L'hôtel choisi est à 12 km alors qu'il y en a un à côté. »
+
+**Ce que vous obtenez** : Le maillon de la chaîne qui a répondu (LiteAPI, repli, Overpass, rien), la cause, et un test de reproduction si c'est un bug.
+
 ## Comment il fonctionne
 
 1. **Lire** docs/features/hotels.md, src/app/api/hotels/search/route.ts, src/adapters/hotels/ et `pickHotel` dans src/utils/algorithms/recommend.ts.

@@ -1,5 +1,7 @@
 **[Accueil](Home)**
 
+**[Utiliser les skills](Utiliser-les-skills)**
+
 **Workflow et revue**
 - [bundle-orchestrate](bundle-orchestrate)
 - [bundle-council](bundle-council)

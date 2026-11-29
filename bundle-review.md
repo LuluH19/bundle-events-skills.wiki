@@ -8,6 +8,30 @@
 
 Faire une revue de code ciblée sur les régressions réelles, chaque constat étant prouvé par un test, un exemple ou une trace.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-review` dans Claude Code ou Cursor, `$bundle-review` dans Codex.
+
+**Prérequis**
+
+- Pour une PR : `gh` connecté.
+
+**À fournir dans la demande**
+
+- Le numéro de PR, le nom de la branche, ou « mes changements locaux ».
+- Le risque qui vous inquiète, s'il y en a un (par ex. les anciens liens partagés).
+
+**Exemples de demandes**
+
+- « Relis la PR #230. »
+- « Relis mes changements locaux sur le repli des hôtels. »
+- « Relis cette branche et cherche les régressions à l'ouverture d'un ancien bundle partagé. »
+- « Re-relis la PR #230 après mes corrections, et poste les commentaires sur GitHub. »
+
+**Ce que vous obtenez** : Une revue dans le chat : constats classés par impact, avec fichier, ligne, entrée déclenchante, conséquence et correctif ou test proposé. Les commentaires GitHub ne sont postés que si vous le demandez.
+
 ## Comment il fonctionne
 
 1. **Cadrer le diff.** Résoudre la vraie base et le vrai head de la PR, et relire le diff depuis la merge-base. Pour un changement local, inclure les modifications du working tree que l'utilisateur vise.

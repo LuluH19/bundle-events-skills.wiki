@@ -8,6 +8,29 @@
 
 Les timeouts et les contrôles d'entrée arrivent une PR à la fois (#169, #198, #199, #201), et plusieurs appels aux fournisseurs n'ont toujours pas de timeout. Ce skill applique toute la liste d'un coup à la route touchée.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-route-guard` dans Claude Code ou Cursor, `$bundle-route-guard` dans Codex.
+
+**Prérequis**
+
+- Aucun en particulier.
+
+**À fournir dans la demande**
+
+- La route concernée.
+- Ce qui s'est passé si c'est un incident (fournisseur bloqué, route abusée).
+
+**Exemples de demandes**
+
+- « Ajoute un timeout et des contrôles d'entrée à /api/trains/search. »
+- « Je crée /api/trains/price, applique bundle-route-guard. »
+- « SNCF a bloqué hier et la recherche de trains est restée pendue. »
+
+**Ce que vous obtenez** : La route avec timeout, validation des entrées (400 / 404), statut clair en cas de panne et erreurs génériques, plus un test qui échoue sans le correctif et une requête valide qui passe toujours.
+
 ## Comment il fonctionne
 
 À lire : la route, sa config dans src/config/ et docs/api/internal-routes.md.

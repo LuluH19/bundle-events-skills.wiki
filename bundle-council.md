@@ -8,6 +8,31 @@
 
 Faire relire un changement par plusieurs modèles en parallèle, en lecture seule. L'agent principal vérifie chaque constat dans le code, corrige, puis relance un tour jusqu'à ce que les délégués soient satisfaits, sans laisser la PR grossir.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : mettez le mot `council` dans votre message. Ou nommez le skill : `/bundle-council` dans Claude Code ou Cursor, `$bundle-council` dans Codex.
+
+**Prérequis**
+
+- Le changement est sur une branche (ou en local).
+- Pour avoir plusieurs fournisseurs, votre harness doit pouvoir les joindre (par ex. T3 Code). Avec un seul abonnement, il prend plusieurs modèles du même fournisseur.
+
+**À fournir dans la demande**
+
+- La branche ou la PR à relire (sinon : la branche courante).
+- Les membres voulus, si vous avez une préférence.
+- Un délégué « non bloquant », si vous ne voulez pas l'attendre.
+
+**Exemples de demandes**
+
+- « Council sur cette branche avant que j'ouvre la PR. »
+- « Council sur la PR #230, avec Opus, Sonnet et Haiku. »
+- « Council, mais Gemini non bloquant. »
+
+**Ce que vous obtenez** : Il corrige d'abord ce qui est déjà connu, lance les délégués en parallèle, vérifie chaque constat dans le code, corrige ceux qu'il accepte et relance un tour jusqu'à accord. Les scores sur 10 par tour vont dans la description de la PR (section « Council review ») ou dans sa réponse s'il n'y a pas de PR.
+
 ## Comment il fonctionne
 
 ### 1. Préparer avant l'audit

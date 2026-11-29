@@ -8,6 +8,30 @@
 
 Un push sur `main` (donc un merge `dev` vers `main`) crée tout seul une release GitHub, via .github/workflows/release.yml et .github/scripts/plan-release.mjs dans le dépôt de l'app.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-auto-release` dans Claude Code ou Cursor, `$bundle-auto-release` dans Codex.
+
+**Prérequis**
+
+- Le workflow .github/workflows/release.yml dans le dépôt de l'app.
+- Pour la notification Discord : un secret de dépôt `RELEASE_PAT`.
+
+**À fournir dans la demande**
+
+- Pour un débogage : le merge ou le run Actions concerné, et ce que vous attendiez (version, release absente).
+
+**Exemples de demandes**
+
+- « Mets en place la release automatique quand on push sur main. »
+- « Aucune release n'est partie après le dernier merge sur main, pourquoi ? »
+- « La version est passée en majeure, pourquoi ? »
+- « Refais la release v1.4.0. »
+
+**Ce que vous obtenez** : Une explication de la version choisie (ou de l'absence de release) à partir des commits analysés, et la marche à suivre pour corriger. Pour qu'un push ne crée pas de release, mettez `[skip release]` dans le message du merge commit.
+
 ## Comment il fonctionne
 
 Le workflow :

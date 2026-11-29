@@ -8,6 +8,29 @@
 
 Déboguer l'enregistrement d'un bundle par e-mail, l'envoi via Brevo et les liens de partage.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-share-email` dans Claude Code ou Cursor, `$bundle-share-email` dans Codex.
+
+**Prérequis**
+
+- `npm run dev`. Brevo configuré pour un vrai envoi, sinon l'envoi est simulé.
+
+**À fournir dans la demande**
+
+- L'environnement : local, preview ou production.
+- L'UUID du voyage, et ce qui arrive (rien, mauvais lien, mauvais message).
+
+**Exemples de demandes**
+
+- « L'e-mail de partage n'arrive jamais en production. »
+- « Le lien dans l'e-mail pointe vers le preview au lieu du site. »
+- « La fenêtre dit que l'e-mail est envoyé alors que je ne reçois rien en local. »
+
+**Ce que vous obtenez** : La cause (Brevo non configuré, expéditeur non vérifié, `NEXT_PUBLIC_SITE_URL`...) et la correction. Les tests se font avec votre propre adresse, jamais celle d'un utilisateur.
+
 ## Comment il fonctionne
 
 1. **Lire** docs/features/save-and-email.md, src/components/SaveBundleModal.tsx, src/app/api/bundles/[uuid]/save/route.ts et src/lib/email.ts.

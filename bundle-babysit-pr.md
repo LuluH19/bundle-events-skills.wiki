@@ -8,6 +8,30 @@
 
 Accompagner une PR jusqu'à ce qu'elle soit prête : CI verte, revues traitées, preview vérifiée, branche à jour. Il connaît les vrais jobs de CI et fonctionne dans Cursor, Claude Code, Codex et T3 Code.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : mettez le mot `babysit` dans votre message. Ou nommez le skill : `/bundle-babysit-pr` dans Claude Code ou Cursor, `$bundle-babysit-pr` dans Codex.
+
+**Prérequis**
+
+- `gh` connecté (`gh auth status`).
+- La PR est déjà ouverte.
+
+**À fournir dans la demande**
+
+- Le numéro ou le lien de la PR (sinon : la PR de la branche courante).
+- Si vous l'autorisez à merger quand tout est vert.
+
+**Exemples de demandes**
+
+- « Babysit la PR #231. »
+- « Babysit ma PR sur le repli des hôtels jusqu'à ce qu'elle soit prête. »
+- « Babysit la PR #231 et merge-la quand elle est verte. »
+
+**Ce que vous obtenez** : Il surveille la CI, corrige les jobs rouges, répond aux revues, vérifie la preview Vercel et rebase si `dev` a avancé. À la fin : « PR prête » avec le SHA du head, les checks et le lien de preview. Il ne merge que si vous l'avez demandé.
+
 ## Comment il fonctionne
 
 ### 1. Savoir quel type de PR on surveille

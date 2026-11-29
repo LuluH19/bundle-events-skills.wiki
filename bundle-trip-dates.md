@@ -8,6 +8,30 @@
 
 Comprendre comment une date choisie devient une heure de recherche, et garder les règles du calendrier intactes. Plusieurs PR ont touché cette zone (#124, #164, #183) : vérifier le comportement actuel avant de le changer.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-trip-dates` dans Claude Code ou Cursor, `$bundle-trip-dates` dans Codex.
+
+**Prérequis**
+
+- Aucun. Les tests utilisent un `now` fixe.
+
+**À fournir dans la demande**
+
+- La date de départ, la date de retour, aller simple ou aller-retour.
+- Les heures « arriver avant » / « partir après » si vous les avez mises.
+- Quand vous avez fait le test (aujourd'hui ? quelle heure ?). La plupart des bugs en dépendent.
+
+**Exemples de demandes**
+
+- « Un retour le même jour cherche des trains avant mon arrivée. »
+- « Je pars aujourd'hui sans heure et la recherche commence à 8 h. »
+- « Le calendrier m'empêche de mettre "partir après 18 h" ce soir. »
+
+**Ce que vous obtenez** : La règle en jeu (`outboundSearch`, `returnSearch`, sélecteur), si le comportement est voulu, et sinon un correctif testé avec un `now` fixe.
+
 ## Comment il fonctionne
 
 1. **Lire** les règles du calendrier dans docs/features/user-flow.md, src/components/DateRangePicker.tsx et src/utils/date.ts.

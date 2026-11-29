@@ -15,6 +15,32 @@ Il complète le `/security-review` intégré à Claude Code en y ajoutant la con
 
 À lire d'abord : docs/getting-started/environment.md, src/lib/supabase/server.ts, src/lib/api-cache.ts et src/__tests__/hotfix-security.test.ts. Les routes sont les 16 fichiers src/app/api/*/route.ts.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-security` dans Claude Code ou Cursor, `$bundle-security` dans Codex.
+
+**Prérequis**
+
+- Pour le scan de secrets : gitleaks installé (`brew install gitleaks`). Pas `npx gitleaks`.
+- Pour le red team : l'app lancée avec `npm run dev`, ou un preview Vercel à nous, avec des données de test.
+
+**À fournir dans la demande**
+
+- La branche ou la PR à vérifier.
+- Pour une fuite : quel secret et où vous pensez l'avoir exposé.
+- Pour le red team : la cible exacte (localhost ou URL de notre preview) et le playbook si vous le connaissez.
+
+**Exemples de demandes**
+
+- « Passe bundle-security sur ma branche avant que j'ouvre la PR. »
+- « J'ai peut-être commité la clé Brevo, vérifie tout l'historique. »
+- « Ajoute une route /api/trains/price : vérifie la sécurité de la route. »
+- « Lance le playbook hunt-idor contre localhost:3000. »
+
+**Ce que vous obtenez** : En blue team : la liste des points vérifiés (secrets, frontière serveur/client, routes, XSS, accès, dépendances) avec les problèmes trouvés. En red team : les failles confirmées, chacune corrigée sur une branche avec un test de régression. Il refuse toute cible qui n'est pas à nous.
+
 ## Blue team : sur chaque branche et chaque PR
 
 ### 1. Fuite de secrets (notre raté le plus fréquent)

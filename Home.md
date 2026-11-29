@@ -14,7 +14,16 @@ Un skill est un fichier `skills/<nom>/SKILL.md` avec un en-tête `name` et `desc
 
 Les chemins cités dans les pages (docs/, src/, e2e/...) renvoient au dépôt de l'application Bundle Events, depuis lequel on lance l'agent.
 
-Chaque page de ce wiki explique un skill : quand il se déclenche, à quoi il sert, les étapes qu'il suit, comment vérifier le résultat et les skills liés.
+Chaque page de ce wiki explique un skill : quand il se déclenche, à quoi il sert, **comment l'utiliser** (prérequis, quoi fournir, exemples de demandes, ce que vous obtenez), les étapes qu'il suit, comment vérifier le résultat et les skills liés.
+
+**Pour commencer, lisez [Utiliser les skills](Utiliser-les-skills)** : où lancer l'agent, comment déclencher un skill dans Claude Code, Cursor, Codex ou T3 Code, et comment bien formuler la demande.
+
+En bref :
+
+- ouvrez l'agent **dans le dossier de l'application Bundle Events** ;
+- décrivez votre problème normalement, l'agent choisit le skill tout seul ;
+- ou forcez-le : `/bundle-hotels ...` dans Claude Code et Cursor, `$bundle-hotels ...` dans Codex ;
+- trois mots suffisent à lancer un skill : `council`, `babysit`, `orchestrate`.
 
 ## Installation
 

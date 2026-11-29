@@ -8,6 +8,30 @@
 
 Comparer les variables d'environnement lues par le code avec celles documentées et configurées, et trouver celle dont dépend la fonctionnalité en panne.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-env-check` dans Claude Code ou Cursor, `$bundle-env-check` dans Codex.
+
+**Prérequis**
+
+- Accès en lecture aux variables Vercel du projet (via vous ou votre équipe).
+
+**À fournir dans la demande**
+
+- La fonctionnalité qui marche en local et pas ailleurs.
+- L'environnement : preview ou production.
+- Ne collez jamais la valeur d'un secret, seulement son nom.
+
+**Exemples de demandes**
+
+- « Les événements marchent en local, mais Ticketmaster n'est jamais utilisé sur Vercel. »
+- « L'e-mail de partage part en local mais pas sur le preview. »
+- « Vérifie que .env.example et la doc correspondent aux variables lues par le code. »
+
+**Ce que vous obtenez** : La variable en cause et son repli, et un inventaire : variables utilisées non documentées, documentées non utilisées, et pour chacune « définie », « vide » ou « manquante ». Aucune valeur secrète affichée.
+
 ## Comment il fonctionne
 
 1. **Lire** docs/getting-started/environment.md, .env.example et src/config/.

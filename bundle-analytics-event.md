@@ -8,6 +8,29 @@
 
 Ajouter des événements cohérents avec ceux qui existent, sans casser les funnels des dashboards ni envoyer de données personnelles, et comprendre pourquoi un événement n'apparaît pas.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-analytics-event` dans Claude Code ou Cursor, `$bundle-analytics-event` dans Codex.
+
+**Prérequis**
+
+- Pour voir un événement : `POSTHOG_PROJECT_TOKEN` et `POSTHOG_HOST` dans `.env.local`, puis relancer `npm run dev`.
+
+**À fournir dans la demande**
+
+- L'action à suivre et l'écran où elle a lieu.
+- Pour un débogage : le nom de l'événement et l'environnement (en local, il n'apparaît jamais dans les insights, c'est normal).
+
+**Exemples de demandes**
+
+- « Suis les clics sur le nouveau bouton de réservation d'hôtel. »
+- « L'événement hotel_selected n'apparaît pas dans PostHog. »
+- « Ajoute le mode de transport à l'événement de recherche. »
+
+**Ce que vous obtenez** : Un événement cohérent avec les autres (ou une propriété ajoutée à un événement existant), sans donnée personnelle, documenté dans docs/features/analytics.md. Pour un débogage : la cause et comment voir l'événement (`?__posthog_debug=true`).
+
 ## Comment il fonctionne
 
 À lire d'abord : docs/features/analytics.md. Elle liste chaque événement par écran, avec le fichier qui l'envoie, ses propriétés et les dashboards qui le lisent.

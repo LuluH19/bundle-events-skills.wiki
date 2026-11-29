@@ -8,6 +8,30 @@
 
 Préparer une release manuelle et soignée : liste des changements, vérification des bloquants avant merge (migrations, variables Vercel), PR de release, back-merge et brouillon de release GitHub. Pour les releases de routine déclenchées automatiquement, voir [bundle-auto-release](bundle-auto-release).
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-release` dans Claude Code ou Cursor, `$bundle-release` dans Codex.
+
+**Prérequis**
+
+- `gh` connecté avec les droits sur le dépôt de l'app.
+- Le dev devops joignable pour confirmer les tables Supabase en production.
+
+**À fournir dans la demande**
+
+- Simplement la demande. La version est calculée depuis `gh release list`.
+- Plus tard, votre feu vert pour merger et pour publier.
+
+**Exemples de demandes**
+
+- « Prépare la release de dev vers main. »
+- « Y a-t-il quelque chose à livrer en prod ? »
+- « La release PR est mergée : ouvre le back-merge et publie la release. »
+
+**Ce que vous obtenez** : La PR de release `dev` vers `main` remplie, une checklist des variables Vercel et du SQL à lancer avant le merge, et un brouillon de release GitHub en français. Rien n'est mergé ni publié sans votre accord (publier notifie Discord).
+
 ## Comment il fonctionne
 
 Les releases vont de `dev` vers `main`, puis `main` est remergé dans `dev`. Publier une release GitHub déclenche la notification Discord (.github/workflows/discord-notify.yml).

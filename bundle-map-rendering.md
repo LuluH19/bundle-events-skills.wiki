@@ -8,6 +8,30 @@
 
 Déboguer l'affichage des cartes (moteur, ordre des coordonnées, cycle de vie des couches, cadrage) sur la carte que l'utilisateur a réellement vue.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-map-rendering` dans Claude Code ou Cursor, `$bundle-map-rendering` dans Codex.
+
+**Prérequis**
+
+- `npm run dev` et un navigateur pour vérifier.
+
+**À fournir dans la demande**
+
+- Quelle carte : celle du voyage, la carte agrandie ou celle du choix d'hôtel.
+- Ce que vous avez fait (premier chargement, bascule aller / retour, rechargement).
+- Si vous le savez, Mapbox ou MapLibre (classes CSS `mapboxgl-` ou `maplibregl-`).
+
+**Exemples de demandes**
+
+- « Le tracé du retour n'apparaît pas sur la carte. »
+- « La carte agrandie cadre sur l'océan Atlantique. »
+- « La carte est vide au premier chargement, puis s'affiche après un clic. »
+
+**Ce que vous obtenez** : La cause (moteur, ordre des coordonnées, couche ajoutée avant le chargement du style, cadrage) et un correctif vérifié sur la carte que vous avez vue.
+
 ## Comment il fonctionne
 
 1. **Lire** src/components/TravelMap.tsx, src/components/trip/TripMap.tsx et src/lib/map-engine.ts.

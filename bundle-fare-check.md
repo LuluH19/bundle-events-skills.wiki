@@ -8,6 +8,28 @@
 
 Trouver le premier point où un montant diverge, entre le devis du fournisseur, le montant normalisé et le total affiché.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-fare-check` dans Claude Code ou Cursor, `$bundle-fare-check` dans Codex.
+
+**Prérequis**
+
+- Optionnel : `npm run dev` pour reproduire à l'écran.
+
+**À fournir dans la demande**
+
+- Les dates, aller simple ou aller-retour, les trajets choisis (modes, villes) et l'hôtel.
+- Les deux montants qui ne concordent pas, et sur quel écran chacun apparaît.
+
+**Exemples de demandes**
+
+- « Quand je passe en aller simple, le récapitulatif affiche encore un prix aller-retour. Corrige le total. »
+- « Paris-Lyon en train du 12 au 14 mars : le bouton Trainline affiche 84 € mais le total n'en compte que 61. »
+
+**Ce que vous obtenez** : Un registre ligne par ligne du prix, les totaux attendu et observé, la ligne responsable de l'écart et, si c'est un bug, un correctif avec un test. Parfois la réponse est que l'écart est normal (par ex. un retour à prix différent).
+
 ## Comment il fonctionne
 
 1. **Figer un exemple** : dates, sens du voyage, trajets sélectionnés, séjour hôtel, et les deux montants comparés.

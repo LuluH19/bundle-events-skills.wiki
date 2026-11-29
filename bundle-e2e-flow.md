@@ -8,6 +8,28 @@
 
 Écrire des tests de bout en bout qui tournent hors ligne, ne consomment jamais de quota fournisseur et échouent vraiment quand le bug revient.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-e2e-flow` dans Claude Code ou Cursor, `$bundle-e2e-flow` dans Codex.
+
+**Prérequis**
+
+- Playwright installé dans l'app (`npm run test:e2e`).
+
+**À fournir dans la demande**
+
+- Le parcours à tester, étape par étape, ou le bug à couvrir.
+- Ce que l'utilisateur doit voir à la fin.
+
+**Exemples de demandes**
+
+- « Ajoute un test Playwright pour le changement d'hôtel. »
+- « Écris un test e2e qui reproduit la perte du trajet retour après un rechargement. »
+
+**Ce que vous obtenez** : Une spec dans e2e/ qui tourne hors ligne (tout est stubbé), lancée trois fois sans instabilité et une fois avec le correctif annulé pour prouver qu'elle échoue.
+
 ## Comment il fonctionne
 
 1. **Lire** e2e/home-flow.spec.ts et playwright.config.ts, et réutiliser leurs stubs :

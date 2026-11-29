@@ -8,6 +8,30 @@
 
 Garder chaque changement d'interface dans la charte du projet, accessible et testable, même quand on part d'un brouillon généré.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-ui` dans Claude Code ou Cursor, `$bundle-ui` dans Codex.
+
+**Prérequis**
+
+- `npm run dev` pour vérifier à 375 px et 1280 px.
+- Optionnel : le skill ui-ux-pro-max et le MCP 21st.dev Magic pour un premier jet.
+
+**À fournir dans la demande**
+
+- L'écran concerné et ce que vous voulez ajouter ou changer.
+- Si vous partez d'un composant 21st.dev, son lien ou son nom.
+
+**Exemples de demandes**
+
+- « Ajoute une fenêtre pour choisir le nombre de voyageurs, en partant d'un composant 21st.dev. »
+- « Le score d'accessibilité Lighthouse est passé sous 0.9. »
+- « Mon test Playwright ne trouve plus le bouton "Voir mon voyage". »
+
+**Ce que vous obtenez** : Un composant dans la charte (tokens, `Sheet`, `Dropdown`, textes en français), accessible et testable par rôle, vérifié au clavier et aux deux largeurs, avec la doc du design system à jour si besoin.
+
 ## Comment il fonctionne
 
 À lire avant d'écrire du markup : docs/design/design-system.md, src/styles/theme.css, src/components/ui.tsx et src/components/Sheet.tsx. Les écrans sont src/components/views/HomeView.tsx, TripView.tsx et BookView.tsx, avec les morceaux du voyage dans src/components/trip/.

@@ -10,6 +10,31 @@
 
 À lire d'abord : docs/architecture/state-and-persistence.md et docs/database/schema.md.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-snapshot-field` dans Claude Code ou Cursor, `$bundle-snapshot-field` dans Codex.
+
+**Prérequis**
+
+- Pour les tests de rechargement et de partage : Playwright (`npm run test:e2e`).
+
+**À fournir dans la demande**
+
+- Pour un nouveau champ : ce qu'il stocke et ce que doit valoir son absence dans les anciens voyages.
+- Pour une sélection perdue : l'UUID ou l'URL, l'étape, l'action faite et ce qui a disparu.
+- Pour une étape : l'ancien et le nouveau nom de l'URL.
+
+**Exemples de demandes**
+
+- « Enregistre le nombre de voyageurs dans le voyage sans casser les anciens liens. »
+- « Mon hôtel reste sélectionné jusqu'à ce que je partage le bundle. »
+- « Renomme l'étape /reserver en /reservation. »
+- « Un ancien lien partagé renvoie une 404. »
+
+**Ce que vous obtenez** : Un changement qui garde les anciens liens fonctionnels (champ optionnel, valeur par défaut, redirection 307), testé avec un ancien et un nouveau snapshot. Pour une sélection perdue : le premier snapshot qui diverge.
+
 ## Comment il fonctionne
 
 ### 1. Ajouter un champ

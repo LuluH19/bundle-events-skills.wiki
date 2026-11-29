@@ -8,6 +8,29 @@
 
 Vérifier que chaque lien de réservation ouvre chez le fournisseur les bonnes gares, villes et dates.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-booking-links` dans Claude Code ou Cursor, `$bundle-booking-links` dans Codex.
+
+**Prérequis**
+
+- Optionnel : `npm run dev` pour appeler les proxies de réservation.
+
+**À fournir dans la demande**
+
+- Le voyage : mode de chaque trajet, villes ou gares, dates, aller simple ou aller-retour.
+- Le bouton cliqué et ce que le site du fournisseur a ouvert.
+
+**Exemples de demandes**
+
+- « Le lien retour Trainline ouvre une recherche en aller simple. »
+- « Le bouton Booking.com ouvre les mauvaises dates. »
+- « Le lien Kayak part sur Google Flights pour Paris-Nice. »
+
+**Ce que vous obtenez** : L'URL correcte, vérifiée chez le fournisseur (bonnes gares, bonnes dates), et le correctif avec un test.
+
 ## Comment il fonctionne
 
 1. **Lire** docs/features/booking-links.md, src/utils/booking.ts et les proxies src/app/api/booking/train/route.ts et src/app/api/booking/bus/route.ts.

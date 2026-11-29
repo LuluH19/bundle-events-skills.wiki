@@ -8,6 +8,27 @@
 
 Écrire une migration Supabase sûre, rejouable et sans élargir les accès, et la transmettre à la release. Pour une nouvelle clé dans le JSON du voyage, utiliser [bundle-snapshot-field](bundle-snapshot-field).
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-supabase-migration` dans Claude Code ou Cursor, `$bundle-supabase-migration` dans Codex.
+
+**Prérequis**
+
+- Quelqu'un avec accès à l'éditeur SQL Supabase pour appliquer le SQL. Le skill ne le lance jamais lui-même en production.
+
+**À fournir dans la demande**
+
+- Le changement voulu : table, colonne, fonction ou policy, et à quoi il sert.
+
+**Exemples de demandes**
+
+- « Ajoute une colonne user_id à la table bundles. »
+- « Crée une fonction pour incrémenter le compteur d'usage d'une API. »
+
+**Ce que vous obtenez** : Un fichier `supabase/migrations/<horodatage>_<nom>.sql` rejouable, avec RLS et droits restreints, du code qui tolère l'absence de la table, la doc à jour, et une note dans la PR qui dit qui doit lancer le SQL et quand.
+
 ## Comment il fonctionne
 
 1. **Lire** docs/database/schema.md et src/lib/supabase/server.ts.

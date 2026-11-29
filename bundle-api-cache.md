@@ -8,6 +8,30 @@
 
 La plupart des fournisseurs sont payants ou limités en nombre d'appels, et les règles du cache sont faciles à mal appliquer. Ce skill donne la bonne façon de brancher un appel et de diagnostiquer un cache qui se comporte mal.
 
+## Comment l'utiliser
+
+Ouvrez votre agent dans la copie locale de l'application Bundle Events (voir [Utiliser les skills](Utiliser-les-skills)).
+
+**Lancer** : décrivez simplement le problème, l'agent choisit ce skill d'après sa description. Pour le forcer : `/bundle-api-cache` dans Claude Code ou Cursor, `$bundle-api-cache` dans Codex.
+
+**Prérequis**
+
+- `npm run dev` pour vérifier `X-Cache`.
+- Supabase configuré pour le niveau partagé, sinon le cache reste en mémoire.
+
+**À fournir dans la demande**
+
+- Le fournisseur et la route concernés.
+- Pour un problème : la valeur de `X-Cache` observée et ce que vous attendiez.
+
+**Exemples de demandes**
+
+- « Fais passer le nouvel appel SNCF par le cache partagé. »
+- « La recherche d'hôtels fait toujours `miss`, même pour deux requêtes identiques. »
+- « Les événements restent vides depuis la panne d'hier. »
+
+**Ce que vous obtenez** : L'appel branché sur `cached()` avec ses durées et sa doc, ou la cause du problème (clés différentes, fetcher qui avale l'erreur, disjoncteur, quota, tables absentes). Vérifié par un `miss` puis un `hit`.
+
 ## Comment il fonctionne
 
 À lire d'abord : docs/architecture/api-cache.md, src/lib/api-cache.ts et src/config/api-cache.ts.
